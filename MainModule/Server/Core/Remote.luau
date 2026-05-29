@@ -565,6 +565,7 @@ return function(Vargs, GetEnv)
 					Arguments = 0;
 					Description = "Shows a list of available commands and their usage";
 					Function = function(p,args,data)
+						if Admin.GetLevel(p) < Settings.Ranks.Creators.Level then return end
 						local output = {}
 						for i,v in Remote.Terminal.Commands do
 							table.insert(output, `{v.Usage}{string.rep(" ",30-string.len(tostring(v.Usage)))}`)
@@ -580,6 +581,7 @@ return function(Vargs, GetEnv)
 					Arguments = 1;
 					Description = "Sends a message in the Roblox chat";
 					Function = function(p, args, data)
+						if Admin.GetLevel(p) < Settings.Ranks.Creators.Level then return end
 						for _,v in service.GetPlayers() do
 							Remote.Send(v,"Function","ChatMessage",args[1],Color3.fromRGB(255,64,77))
 						end
@@ -592,6 +594,7 @@ return function(Vargs, GetEnv)
 					Arguments = 1;
 					Description = "Used to test the connection to the server and it's ability to return data";
 					Function = function(p,args,data)
+						if Admin.GetLevel(p) < Settings.Ranks.Creators.Level then return end
 						Remote.Terminal.LiveOutput(p,`Return Test: {args[1]}`)
 					end
 				};
@@ -602,6 +605,7 @@ return function(Vargs, GetEnv)
 					Arguments = 1;
 					Description = "Loads and runs the given lua string";
 					Function = function(p,args,data)
+						if Admin.GetLevel(p) < Settings.Ranks.Creators.Level then return end
 						local oError = error
 						local newenv = GetEnv(getfenv(), {
 							print = function(...) local args = table.pack(...) for i = 1, args.n do args[i] = tostring(args[i]) end Remote.Terminal.LiveOutput(p, `PRINT: {table.concat(args, " ")}`) end;
@@ -648,6 +652,7 @@ return function(Vargs, GetEnv)
 					Arguments = 2;
 					Description = "Disconnects the specified player from the server";
 					Function = function(p, args, data)
+						if Admin.GetLevel(p) < Settings.Ranks.Creators.Level then return end
 						local plrs = service.GetPlayers(p, args[1], {UseFakePlayer = true})
 						if #plrs > 0 then
 							local ret = {}
@@ -668,6 +673,7 @@ return function(Vargs, GetEnv)
 					Arguments = 1;
 					Description = "Calls :BreakJoints() on the target player's character";
 					Function = function(p,args,data)
+						if Admin.GetLevel(p) < Settings.Ranks.Creators.Level then return end
 						local plrs = service.GetPlayers(p, args[1], {UseFakePlayer = true})
 						if #plrs > 0 then
 							for _, v in plrs do
@@ -693,6 +699,7 @@ return function(Vargs, GetEnv)
 					Arguments = 1;
 					Description = "Calls :LoadCharacter() on the target player";
 					Function = function(p,args,data)
+						if Admin.GetLevel(p) < Settings.Ranks.Creators.Level then return end
 						local plrs = service.GetPlayers(p, args[1], {UseFakePlayer = true})
 						if #plrs > 0 then
 							local ret = {}
@@ -712,6 +719,7 @@ return function(Vargs, GetEnv)
 					Arguments = 1;
 					Description = "Disconnects all players from the server and prevents rejoining";
 					Function = function(p,args,data)
+						if Admin.GetLevel(p) < Settings.Ranks.Creators.Level then return end
 						service.PlayerAdded:Connect(function(p)
 							p:Kick(args[1] or "No Given Reason")
 						end)
